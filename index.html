@@ -51,6 +51,14 @@
         nav ul a:hover {
             color: #6366f1;
         }
+
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #6366f1;
+}
+
         #inicio {
             min-height: 80vh;
             display: flex;
@@ -195,13 +203,15 @@
             transform: translateX(5px);
         }
         footer {
-            padding: 90px 12% 40px 12%;
-            background-color: #1a202c;
-            color: #ffffff;
-            text-align: center;
-            border-top-left-radius: 40px;
-            border-top-right-radius: 40px;
-        }
+    width: 100%;
+    margin: 0;
+    padding: 90px 12% 40px 12%;
+    background-color: #1a202c;
+    color: #ffffff;
+    text-align: center;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+}
         footer h2 {
             font-size: 2.4rem;
             margin-bottom: 20px;
@@ -251,19 +261,42 @@
 @media (max-width: 768px) {
     /* Arreglo 1: Menú ordenado */
     nav {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-        text-align: center;
-    }
+    padding: 15px 20px;
+    position: relative;
+    flex-direction: row;
+}
+
+.menu-toggle {
+    display: block;
+}
+
+nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px 0;
+    gap: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+nav ul.activo {
+    display: flex;
+}
     
     /* Arreglo 2: Título más pequeño y legible */
     #inicio {
-        flex-direction: column;
-        text-align: center;
-        padding: 50px 5%; /* Menos aire lateral */
-        gap: 30px;
-    }
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: auto;
+    padding: 25px 20px;
+    gap: 10px;
+}
     
     #inicio h1 {
         font-size: 1.8rem; /* Antes 3.4rem */
@@ -278,9 +311,10 @@
     
     /* Arreglo 3: Foto más pequeña */
     .foto-header {
-        max-width: 220px;
-        margin: 0 auto;
-    }
+    max-width: 200px;
+    margin: 0 auto;
+    flex: none;
+}
     
     /* Arreglo 4: Quitar línea blanca lateral */
     body {
@@ -292,6 +326,18 @@
         padding-right: 5%;
         width: 100%;
     }
+    #sobre-mi {
+    margin: 0;
+    margin-top: 10px;
+    padding: 40px 20px;
+    border-radius: 20px;
+}
+footer {
+    width: 100%;
+    margin: 0;
+    padding: 60px 20px 35px;
+    border-radius: 0;
+}
 }
     </style>
 </head>
@@ -299,7 +345,13 @@
 
     <nav>
         <div class="logo"><strong>Mariana</strong></div>
-        <ul>
+
+<div class="menu-toggle" onclick="toggleMenu()">
+    ☰
+</div>
+
+<ul id="menu">
+
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#sobre-mi">Sobre mí</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
@@ -368,6 +420,17 @@
 
         
     </footer>
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("activo");
+}
+
+document.querySelectorAll("#menu a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.getElementById("menu").classList.remove("activo");
+    });
+});
+</script>
 
 </body>
 </html>
